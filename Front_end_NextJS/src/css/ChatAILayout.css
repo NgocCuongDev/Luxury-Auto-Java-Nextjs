@@ -1,0 +1,217 @@
+/* src/css/ChatAILayout.css - THÊM VÀO */
+.chat-ai-layout {
+  position: relative;
+}
+
+.chat-toggle-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4a6cf7 0%, #8e54e9 100%);
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 6px 25px rgba(74, 108, 247, 0.4);
+  z-index: 10000; /* Tăng z-index */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: pulse 2s infinite;
+}
+
+.chat-toggle-btn:hover {
+  transform: scale(1.15) rotate(15deg);
+  box-shadow: 0 10px 35px rgba(74, 108, 247, 0.6);
+}
+
+.chat-toggle-btn.active {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+  transform: rotate(90deg);
+  animation: none;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 6px 25px rgba(74, 108, 247, 0.4); }
+  50% { box-shadow: 0 6px 30px rgba(74, 108, 247, 0.7); }
+  100% { box-shadow: 0 6px 25px rgba(74, 108, 247, 0.4); }
+}
+
+/* QUAN TRỌNG: Thêm pointer-events cho chat window khi đóng */
+.chat-window {
+  position: fixed;
+  bottom: 120px;
+  right: 30px;
+  width: 420px;
+  height: 680px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+  z-index: 9999; /* Tăng z-index */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(30px) scale(0.95);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* QUAN TRỌNG: Chỉ cho phép pointer events khi mở */
+  pointer-events: none;
+}
+
+/* Khi mở chat window, cho phép tương tác */
+.chat-window.open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto; /* QUAN TRỌNG */
+}
+
+.chat-header {
+  background: linear-gradient(135deg, #4a6cf7 0%, #8e54e9 100%);
+  color: white;
+  padding: 20px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  /* Ngăn chặn event bubbling từ header */
+  user-select: none;
+}
+
+.chat-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.chat-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.ai-icon {
+  font-size: 24px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.chat-title h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.typing-indicator {
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  position: absolute;
+  bottom: -15px;
+  left: 40px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.typing-indicator.active {
+  opacity: 1;
+}
+
+.close-chat {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  position: relative;
+  z-index: 1;
+  /* Ngăn chặn drag và select */
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.close-chat:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(90deg) scale(1.1);
+}
+
+.chat-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #f8faff 0%, #f0f4ff 100%);
+  /* Đảm bảo scroll chỉ hoạt động trong này */
+  overflow: hidden;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .chat-window {
+    width: calc(100vw - 40px);
+    right: 20px;
+    bottom: 90px;
+    height: 75vh;
+    max-height: 600px;
+  }
+  
+  .chat-toggle-btn {
+    right: 20px;
+    bottom: 20px;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+}
+
+@media (max-height: 700px) {
+  .chat-window {
+    height: 65vh;
+    bottom: 80px;
+  }
+}
+
+/* QUAN TRỌNG: Thêm overlay để chặn scroll khi chat mở */
+.chat-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.01); /* Gần như trong suốt */
+  z-index: 9998; /* Thấp hơn chat window */
+  display: none;
+}
+
+.chat-overlay.active {
+  display: block;
+}
